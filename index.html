@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Environment art portfolio</title>
+<meta name="claude:search" content="A minimalist black portfolio page for a game environment artist: Unreal Engine 5 environment stills, a game trailer, a diegetic game UI prototype video, original music with waveform players, and t-shirt graphics. Visitors scroll sections, play video and audio, and tap images to enlarge.">
+<link rel="icon" href="data:,">
+<meta property="og:title" content="Environment art portfolio">
+<meta property="og:image" content="img/stillborn-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="img/stillborn-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/*
+  Minimalist, monochrome. Pee: no accent colors, no wireframes/breakdowns.
+  paper #f1efea, ink #141412, grey #6f6c66, rule #d8d4cc. Inter Tight + IBM Plex Mono for numbers.
+*/
+:root{color-scheme:dark;--paper:#0d0d0c;--ink:#ecebe7;--grey:#8e8b85;--line:#2b2a27;--pad:clamp(20px,4vw,64px);--gap:clamp(16px,2vw,28px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+[data-k]{white-space:pre-line}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3,p{margin:0}
+.mono{font:400 12px/1.5 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em;color:var(--grey)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* subtle paper texture: fine grain, soft mottling, faint fibers */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;mix-blend-mode:screen;opacity:.3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .9 0 0 0 0 .88 0 0 0 .32 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2400' height='2400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0025' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .6 0 0 0 0 .58 0 0 0 .16 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .6' numOctaves='2' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .7 0 0 0 0 .68 0 0 0 .9 -.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");background-size:220px,2400px,600px}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:24px;padding:0 var(--pad);height:60px;background:rgba(13,13,12,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .who{font-weight:600;margin-right:auto;white-space:nowrap}
+.top nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:none;text-decoration:none;font-size:14px;color:var(--grey);padding:6px 0;border-bottom:1px solid transparent}
+.top nav a:hover,.top nav a.here{color:var(--ink);border-color:var(--ink)}
+#editBtn{display:none;flex:none;font:500 13px "Inter Tight";border:1px solid var(--ink);background:transparent;color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+#editBtn.on{background:var(--ink);color:var(--paper)}
+
+/* intro */
+.intro{padding:clamp(64px,11vw,170px) var(--pad) clamp(48px,7vw,100px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.intro h1{grid-column:1/-1;font-weight:500;font-size:clamp(44px,7.4vw,124px);line-height:.98;letter-spacing:-.035em}
+.intro .lede{grid-column:1/8;margin-top:clamp(28px,3.5vw,48px);font-size:clamp(19px,1.8vw,26px);line-height:1.38;letter-spacing:-.01em;max-width:34ch;text-wrap:balance}
+.intro .facts{grid-column:9/13;align-self:end;margin-top:clamp(28px,3.5vw,48px)}
+.facts dl,dl.meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);margin:0}
+dl.meta dt,dl.meta dd{padding:9px 0;border-top:1px solid var(--line);margin:0;font-size:14px}
+dl.meta dt{color:var(--grey)}
+dl.meta dd{font-weight:500}
+
+/* hero */
+.hero{margin:0 var(--pad)}
+.hero .slot{aspect-ratio:2.2}
+
+/* sections */
+.sec{padding:clamp(80px,10vw,160px) var(--pad) 0}
+.shead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:baseline;padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:clamp(28px,3.5vw,48px)}
+.shead .no{grid-column:1/2}
+.shead h2{grid-column:2/8;font-weight:500;font-size:clamp(28px,3.2vw,48px);letter-spacing:-.025em;line-height:1}
+.shead p{grid-column:8/13;color:var(--grey);font-size:15px;max-width:44ch}
+
+/* sub-heads inside Environment Art */
+.subhead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:clamp(20px,2.5vw,32px)}
+.subhead h3{grid-column:2/8;font-weight:500;font-size:clamp(19px,1.7vw,24px);letter-spacing:-.015em}
+.subhead p{grid-column:8/13;color:var(--grey);font-size:15px;max-width:44ch}
+.sec.sub{padding-top:clamp(56px,7vw,110px)}
+/* grids */
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) var(--gap)}
+.g>figure{margin:0}
+.env .slot{aspect-ratio:16/10}
+.dsn{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dsn .slot{aspect-ratio:1;background:#fff}
+.dsn .slot img{object-fit:contain}
+.dsv{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,3.5vw,48px)}
+.dsv .slot{aspect-ratio:9/16;background:#000}
+.tt{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tt .slot{aspect-ratio:1}
+.uxg{display:block}
+.uxg>figure{margin:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.uxg .slot{grid-column:1/9;aspect-ratio:16/9;background:#000}
+.uxg figcaption.c{grid-column:9/13;padding-top:0;align-content:start}
+.rg2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.rg2 .slot{aspect-ratio:16/9;background:#000}
+.topreel{padding:0 var(--pad)}
+.topg{grid-template-columns:minmax(0,1fr)}
+.topg .slot{aspect-ratio:16/9;background:#000}
+/* untitled project: wide shot, two shots, then the walkthrough full width */
+.unt{grid-template-columns:repeat(2,minmax(0,1fr))}
+.unt>figure:nth-child(1),.unt>figure:nth-child(4){grid-column:1/-1}
+.unt>figure:nth-child(1) .slot{aspect-ratio:2.1}
+.unt>figure:nth-child(4) .slot{aspect-ratio:16/9;background:#000}
+
+/* captions */
+figcaption.c{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:3px 12px;padding-top:14px}
+figcaption.c .n{grid-row:1/span 4;font:400 12px/1.7 "IBM Plex Mono",monospace;color:var(--grey)}
+figcaption.c .t{font-weight:600;font-size:15px}
+figcaption.c .m{font-size:14px;color:var(--grey)}
+figcaption.c .r{font-size:14px}
+.r::before{content:"My role: ";color:var(--grey)}
+.tags{grid-column:2;font:400 11.5px/1.6 "IBM Plex Mono",monospace;color:var(--grey);text-transform:uppercase;letter-spacing:.04em}
+
+/* sound */
+.gtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-bottom:0}
+.gtab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:18px 0 16px;color:var(--grey);font:500 clamp(16px,1.4vw,20px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.01em;position:relative;transition:color .3s}
+.gtab .gn{font:400 11px "IBM Plex Mono",monospace;letter-spacing:.06em}
+.gtab .gc{margin-left:auto;padding-right:12px;font:400 11px "IBM Plex Mono",monospace;opacity:.7}
+.gtab::after{content:"";position:absolute;left:0;right:12px;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.gtab[aria-selected=true]{color:var(--ink)}.gtab[aria-selected=true]::after{transform:scaleX(1)}
+.gtab:hover{color:var(--ink)}.gtab:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.tracks{perspective:1100px}
+.tracks>figure.off{display:none}
+.tracks>figure.fo{animation:fo .26s cubic-bezier(.55,0,1,.45) both;animation-delay:calc(var(--i)*45ms);transform-origin:50% 0}
+.tracks>figure.fi{animation:fi .5s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--i)*70ms);transform-origin:50% 0}
+@keyframes fo{to{transform:rotateX(88deg);opacity:0}}
+@keyframes fi{from{transform:rotateX(-88deg);opacity:0}to{transform:none;opacity:1}}
+.gempty{padding:22px 0;border-bottom:1px solid var(--line);color:var(--grey);font:400 12px "IBM Plex Mono",monospace;letter-spacing:.06em;display:none}
+.gempty.on{display:block}
+body:not(.edit) .aslot .empty{display:none}
+.tracks>figure[data-p] .slot[data-s^="q"]:not(.filled) canvas{opacity:.5}
+@media(prefers-reduced-motion:reduce){.tracks>figure.fo,.tracks>figure.fi{animation:none}}
+@media(max-width:700px){.gtab{flex-direction:column;gap:4px}.gtab .gc{display:none}}
+.tracks{border-top:1px solid var(--line)}
+.tracks>figure{margin:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:center;border-bottom:1px solid var(--line);padding:18px 0}
+.tracks figcaption.c{padding-top:0}
+.aslot{aspect-ratio:auto!important;height:64px;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px}
+.aslot canvas{width:100%;height:44px;display:block;cursor:pointer}
+.aslot .play{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;position:relative;z-index:2}
+.aslot .play::after{content:"";width:12px;height:14px;background:var(--paper);clip-path:polygon(0 0,100% 50%,0 100%);margin-left:3px}
+.aslot.playing .play::after{width:12px;height:13px;clip-path:polygon(0 0,35% 0,35% 100%,0 100%,0 0,65% 0,100% 0,100% 100%,65% 100%,65% 0);margin:0}
+.aslot .play:disabled{background:transparent;cursor:default}
+.aslot .play:disabled::after{background:var(--grey)}
+.aslot .time{font:400 12px "IBM Plex Mono",monospace;color:var(--grey);min-width:9ch;text-align:right}
+.aslot .empty{inset:auto!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%);white-space:nowrap;padding:4px 10px!important;background:var(--paper)!important}
+.aslot.filled .empty{display:none}
+
+/* about + contact */
+.about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.about .txt{grid-column:2/8}
+.about .txt p{font-size:clamp(18px,1.6vw,22px);line-height:1.5;margin-bottom:18px;max-width:40ch}
+.about .facts{grid-column:9/13}
+.contact{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding-bottom:clamp(80px,10vw,160px)}
+.contact .mail{grid-column:2/9;font-weight:500;font-size:clamp(28px,4.4vw,68px);letter-spacing:-.03em;line-height:1.05;overflow-wrap:anywhere}
+.contact .facts{grid-column:9/13}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px var(--pad);border-top:1px solid var(--line);font-size:13px;color:var(--grey)}
+
+/* slots */
+.slot{position:relative;aspect-ratio:3/2;overflow:hidden;display:block;width:100%;background:#1a1918}
+.slot img,.slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.g .slot,.uxg .slot{box-shadow:0 0 0 1px #2b2a27}
+.slot .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;font:400 12px "IBM Plex Mono",monospace;color:var(--grey);border:1px dashed #3d3c38}
+.slot.filled .empty{display:none}
+.slot .bar{position:absolute;right:10px;top:10px;display:none;gap:6px;z-index:4}
+.slot .bar button{font:500 12px "Inter Tight";min-height:32px;padding:0 12px;border:1px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}
+.slot .bar button:hover{background:var(--ink);color:var(--paper)}
+body.edit .slot .bar{display:flex}
+body.edit .slot{cursor:copy}
+body:not(.edit) .slot.filled{cursor:zoom-in}
+.aslot,.aslot.filled{cursor:default!important;background:transparent}
+.slot.over{outline:2px solid var(--ink);outline-offset:-2px}
+.slot.busy::after{content:"Uploading…";position:absolute;inset:0;display:grid;place-items:center;background:rgba(13,13,12,.88);font-weight:500;z-index:5}
+body.edit [data-k],body.edit [data-tag]{outline:1px dashed var(--grey);outline-offset:3px;cursor:text}
+.add{display:none;margin-top:28px;font:500 13px "Inter Tight";min-height:40px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;background:transparent;cursor:pointer}
+body.edit .add{display:inline-block}
+/* visitors never see empty slots or empty sections */
+body:not(.edit) figure.vacant,body:not(.edit) section.vacant,body:not(.edit) .top nav a.vacant{display:none}
+#tip{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;z-index:60;display:none;max-width:calc(100% - 32px);font-size:14px}
+#lb{position:fixed;inset:0;background:rgba(20,20,18,.96);z-index:50;display:none;place-items:center;padding:24px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:100%;object-fit:contain}
+#lb.open{display:grid}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.intro h1,.intro .lede{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.intro .lede{animation-delay:.1s}
+
+@media(min-width:861px){.topg>figure,.unt>figure:nth-child(4),.rg2>figure{width:100%;max-width:min(100%,940px);justify-self:center}}
+@media(max-width:860px){
+ .top nav{gap:16px}.top .who{display:none}
+ .intro h1,.intro .lede,.intro .facts,.about .txt,.about .facts,.contact .mail,.contact .facts{grid-column:1/-1}
+ .shead .no{grid-column:1/-1}.shead h2,.shead p,.subhead h3,.subhead p{grid-column:1/-1}
+ .env .slot{aspect-ratio:4/3}
+ .g,.dsn,.tt,.unt{grid-template-columns:minmax(0,1fr)}
+ .g.dsv{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .dsv figcaption.c{display:block;font-size:11px}.dsv figcaption .n{display:none}.dsv figcaption .t,.dsv figcaption .m,.dsv figcaption .tags{display:block}
+ .unt>figure:nth-child(n){grid-column:auto}.unt>figure:nth-child(1) .slot{aspect-ratio:16/9}
+ .uxg .slot,.uxg figcaption.c{grid-column:1/-1}
+ .tracks>figure{grid-template-columns:minmax(0,1fr)}
+ .about .facts,.contact .facts{margin-top:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro h1,.intro .lede{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="who" data-k="name">VNKNWN</span>
+  <nav><a href="#work">Environment Art</a><a href="#reel" data-sec="reel">Video Editing</a><a href="#uiux">UI</a><a href="#sound">Sound</a><a href="#design">Design</a><a href="#about">About</a></nav>
+</header>
+
+<main>
+<section class="intro">
+  <h1 class="wm-name">VNKNWN</h1>
+  <p class="lede" data-k="lede6">Environment artist and composer. 3D&nbsp;modeling, level mapping, shaders, material creation and optimization in Unreal&nbsp;Engine&nbsp;5.</p>
+  <div class="facts">
+    <dl class="meta">
+      <dt>Title</dt><dd data-k="top-title">Environment Artist</dd>
+      <dt>Skills</dt><dd data-k="sk-1">Modeling, mapping, shaders, material creation and optimization, marketing</dd>
+      <dt>Art tools</dt><dd data-k="ab-tools3">Blender, Maya, Unreal Engine, Substance Painter, Photoshop</dd>
+      <dt>Video tools</dt><dd data-k="ab-vtools2">Premiere Pro, After Effects</dd>
+      <dt>Music (DAWs)</dt><dd data-k="ab-mtools2">Ableton Live, Pro Tools</dd>
+    </dl>
+  </div>
+</section>
+
+
+
+<section id="work" class="sec">
+  <div class="shead"><span class="mono no">01</span><h2>Environment Art</h2><p data-k="ea-p">Modeling, level mapping, shaders, material creation and optimization.</p></div>
+  <div class="subhead"><h3>STILLBORN</h3><p data-k="env-p5">Shut In Studios. Stills captured in engine.</p></div>
+  <div class="g env" data-g="env"></div>
+</section>
+
+<section id="untitled" class="sec sub">
+  <div class="subhead"><h3>Untitled Project</h3><p data-k="unt-p8">By Evomori Studio. Programming, game design and environments on a two-person team. Work in progress.</p></div>
+  <div class="g unt" data-g="unt"></div>
+</section>
+
+<section id="reel" class="sec">
+  <div class="shead"><span class="mono no">02</span><h2>Video Editing</h2><p data-k="reel-p4">Edited and scored by me.</p></div>
+  <div class="g rg2" data-g="reel"></div>
+</section>
+
+<section id="uiux" class="sec">
+  <div class="shead"><span class="mono no">06</span><h2>UI</h2><p data-k="ux-p4">SYNTH+. Diegetic UI prototype. Design and sound by me.</p></div>
+  <div class="uxg" data-g="ui"></div>
+</section>
+
+<section id="sound" class="sec">
+  <div class="shead"><span class="mono no">03</span><h2>Sound</h2><p data-k="snd-p2">Original music and sound design.</p></div>
+  <div class="tracks" data-g="snd"></div>
+</section>
+
+
+<section id="design" class="sec">
+  <div class="shead"><span class="mono no">05</span><h2>Design</h2><p data-k="dsn-p2">Apparel graphics for YAMAGUCCIGUMI HOMME. Mockups.</p></div>
+  <div class="g dsn" data-g="dsn"></div>
+</section>
+
+
+<section id="about" class="sec">
+  <div class="shead"><span class="mono no">07</span><h2>About</h2></div>
+  <div class="about">
+    <div class="txt">
+      <p data-k="about-1e">Environment artist at Shut In Studios on STILLBORN, a first-person post-apocalyptic RPG in Unreal Engine 5. Modeling, level mapping, shaders, and material creation and optimization.</p>
+      <p data-k="about-3c">Music, sound design and trailer editing for STILLBORN and PRESTRAFE, built on a year spent engineering sessions in a recording studio. PRESTRAFE released a playable demo on Steam.</p>
+      <p data-k="about-2d">Programming and environments on the Untitled Project with Evomori Studio. Apparel graphics and game UI.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><span data-k="foot">© VNKNWN</span><span>STILLBORN footage © Shut In Studios</span></footer>
+
+<div id="tip" role="status"></div>
+<div id="lb" role="dialog" aria-label="Full size image"><img alt=""></div>
+<script>
+{
+const DEF={
+  e0:{src:"img/street-dusk.jpg",alt:"Dusk street under a ruined awning, burning barrel, a girl and a man"},
+  e6:{src:"img/refuge-overview-m.jpg",alt:"Refuge camp at dusk: watchtower with a banner, yurts, Quonset huts and sandbag posts behind razor wire"},
+  e7:{src:"img/refuge-tower-m.jpg",alt:"Refuge camp watchtower with an Ecclesiastes 8:11 banner and a posted notice"},
+  e1:{src:"img/street-wide.jpg",alt:"Wide shot of the ruined street and storefronts at dusk"},
+  e2:{src:"img/env-busstop-d.jpg",alt:"Dusk street with a bus shelter, street lamps and a brick warehouse"},
+  e3:{src:"img/env-courtyard-d.jpg",alt:"Apartment blocks in a minimalist dream state"},
+  e4:{src:"img/env-sewer-d.jpg",alt:"Condemned sewer workroom with a workbench, pipe valve and a graffiti door"},
+  d1:{src:"img/tee-feds-v2.jpg",alt:"White t-shirt mockup, YAMAGUCCIGUMI HOMME graphic in black with green digital rain"},
+  d2:{src:"img/tee-feds.jpg",alt:"White t-shirt mockup, two suited men in dark teal print under YAMAGUCCIGUMI HOMME type"},
+  d3:{src:"img/tee-scam.jpg",alt:"White t-shirt mockup, distressed teal print with YAMAGUCCIGUMI HOMME type"},
+  s0:{src:"audio/fairaway.mp3",audio:true,alt:"Fairaway, STILLBORN"},
+  s5:{src:"audio/eternal.mp3",audio:true,alt:"Untitled 12"},
+  s6:{src:"audio/untitled-11.mp3",audio:true,alt:"Untitled 11"},
+  r2:{src:"video/prestrafe-trailer.mp4",video:true,poster:"img/prestrafe-poster-6s.jpg",alt:"PRESTRAFE gameplay trailer"},
+  u1:{src:"video/ui-prototype.mp4",video:true,poster:"img/ui-poster.jpg",alt:"SYNTH+ diegetic UI prototype: title screen and menus"}
+};
+const BASE={
+  env:[["e0","Dusk street, under the awning","Unreal Engine 5, Blender","","Environments and shaders"],["e1","Main street, looking north","Unreal Engine 5, Blender","","Environments and shaders"],["e6","Refuge camp, overview","Unreal Engine 5","","Environments and shaders"],["e7","Refuge camp, watchtower","Unreal Engine 5","","Environments and shaders"]],
+  unt:[["e2","Bus stop, dusk","Unreal Engine 5","","Environment"],["e3","Apartment blocks, dream state","Unreal Engine 5","","Environment"],["e4","Condemned sewer workroom","Unreal Engine 5","","Environment"]],
+  reel:[["r2","PRESTRAFE gameplay trailer","0:44","","Visual / Sound"]],
+  snd:[["s0","Fairaway","STILLBORN. Original track, 1:04.","","Sound"],["s6","Untitled 11","Original work. 1:51.","","Sound"],["s5","Untitled 12","Original work. 2:10.","","Sound"]],
+  dsn:[["d1","Feds V2 tee","YAMAGUCCIGUMI HOMME. T-shirt mockup.","","Design"],["d2","Feds tee","YAMAGUCCIGUMI HOMME. T-shirt mockup.","","Design"],["d3","Scam tee","YAMAGUCCIGUMI HOMME. T-shirt mockup.","","Design"]],
+  ui:[["u1","SYNTH+ diegetic UI prototype","Title screen, main menu and settings.","","UI / Visual / Sound"]],
+};
+const PRE={top:"RL-",env:"WK-",unt:"UP-",reel:"RL-",snd:"SN-",tt:"TT-",dsn:"DS-",dsv:"DV-",ui:"UX-"};
+const extra={env:0,unt:0,tt:0,snd:0,dsn:0};
+const DISC=["Environment","Visual","Sound","Design","UI"];const DLAB={UI:"UI"};
+const tagDef={hero:"Environment"};
+const state={},texts={};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let db=null,assets=null,editing=false,target=null;
+const tip=(m,ms=3200)=>{const t=$("#tip");t.textContent=m;t.style.display="block";clearTimeout(tip.h);tip.h=setTimeout(()=>t.style.display="none",ms)};
+
+const fig=(g,n,id,t,m,r,tg)=>{tagDef[id]=tg||"";const cap=`<figcaption class="c"><span class="n">${n}</span><span class="t" data-k="${id}-t">${t}</span><span class="m" data-k="${id}-m">${m}</span>${r?`<span class="r" data-k="${id}-r">${r}</span>`:""}<span class="tags" data-tag="${id}-g"></span></figcaption>`;
+  return g==="snd"?`<figure>${cap}<div class="slot aslot" data-s="${id}" tabindex="0"></div></figure>`:`<figure><div class="slot" data-s="${id}" tabindex="0"></div>${cap}</figure>`};
+function chips(){for(const el of $$("[data-tag]")){const k=el.dataset.tag,v=texts[k]??tagDef[k.replace(/-g$/,"")]??"";
+  if(editing){el.textContent=v;el.setAttribute("contenteditable","plaintext-only");continue}
+  el.removeAttribute("contenteditable");el.textContent=v.split("/").map(s=>s.trim()).filter(Boolean).map(d=>DLAB[d]||d).join(" · ")}}
+function build(){
+  for(const g in BASE){
+    const list=BASE[g].slice();
+    for(let i=0;i<(extra[g]||0);i++)list.push([g+"x"+(i+1),"[Title]","[Project, tools]","[Your role]",g==="snd"?"Sound":"Environment"]);
+    $(`[data-g=${g}]`).innerHTML=list.map((a,i)=>fig(g,String(i+1).padStart(2,"0"),...a)).join("");
+  }
+  $$(".slot").forEach(paint);applyText();setEditable();chips();vacancy();genPaint();
+}
+function vacancy(){
+  const KEEP=["r1","v1","dv1","dv2","dv3"];for(const f of $$("[data-g]>figure")){const sl=f.querySelector(".slot");f.classList.toggle("vacant",!f.querySelector(".slot.filled")&&!(sl&&(KEEP.includes(sl.dataset.s)||/^q\d/.test(sl.dataset.s))))}
+  for(const sec of $$("section[id]")){const gs=sec.querySelectorAll("[data-g]");if(!gs.length)continue;
+    const v=![...gs].some(g=>g.querySelector(".slot.filled"));sec.classList.toggle("vacant",v);
+    const a=$(`.top nav a[href="#${sec.id}"]`);if(a)a.classList.toggle("vacant",v)}
+  let k=0;for(const n of $$("section .shead .no")){if(!n.closest("section").classList.contains("vacant"))n.textContent=String(++k).padStart(2,"0")}}
+const audios={};
+function bars(n,seed){const out=[];let s=seed;for(let i=0;i<n;i++){s=(s*9301+49297)%233280;out.push(.15+.55*Math.abs(Math.sin(i*.19+seed))+.3*(s/233280))}return out}
+function resample(p,n){const o=[];for(let i=0;i<n;i++){const a=Math.floor(i*p.length/n),b=Math.max(a+1,Math.floor((i+1)*p.length/n));let m=0;for(let j=a;j<b;j++)m=Math.max(m,p[j]);o.push(m)}const mx=Math.max(...o)||1;return o.map(v=>.06+.94*v/mx)}
+function drawWave(el){
+  if(!el)return;const c=el.querySelector("canvas");if(!c)return;const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+  const dpr=devicePixelRatio||1;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const x=c.getContext("2d");x.scale(dpr,dpr);
+  const id=el.dataset.s,n=Math.max(24,Math.floor(w/5)),pk=el._peaks?resample(el._peaks,n):bars(n,[...id].reduce((a,ch)=>a+ch.charCodeAt(0),7));
+  const au=audios[id],f=au&&au.duration?au.currentTime/au.duration:0;
+  for(let i=0;i<n;i++){const bh=Math.max(2,pk[i]*h);x.fillStyle=(state[id]||(DEF[id]&&DEF[id].audio))?(i/n<f?"#ecebe7":"#6b6863"):"#33322f";x.fillRect(i*(w/n),(h-bh)/2,Math.max(1,w/n-2),bh)}
+}
+async function loadPeaks(el,url){try{const buf=await (await fetch(url)).arrayBuffer();const AC=window.AudioContext||window.webkitAudioContext;const ctx=new AC();const ab=await ctx.decodeAudioData(buf);const d=ab.getChannelData(0),n=600,s=Math.floor(d.length/n)||1,p=[];for(let i=0;i<n;i++){let m=0;for(let j=i*s;j<(i+1)*s&&j<d.length;j+=8)m=Math.max(m,Math.abs(d[j]));p.push(m)}if(ctx.close)ctx.close();const s2=$(`[data-s="${el.dataset.s}"]`);if(s2){s2._peaks=p;drawWave(s2)}}catch(e){}}
+const fmt=t=>isFinite(t)?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
+function paintAudio(el){
+  const id=el.dataset.s,dd=DEF[id],a=state[id]||(dd&&dd.audio?{url:dd.src,type:"audio/mpeg"}:null);
+  const bar=`<div class="bar"><button type="button" data-act="pick">Replace</button>${state[id]?'<button type="button" data-act="clear">Reset</button>':""}</div>`;
+  el.innerHTML=`<button class="play" type="button" data-act="play" aria-label="Play track" ${a?"":"disabled"}></button><canvas aria-hidden="true"></canvas><span class="time mono">${a?"0:00":"-:--"}</span><div class="empty">Drop an audio file here</div>`+bar;
+  el.classList.toggle("filled",!!a);el.classList.remove("playing");
+  if(audios[id]&&(!a||audios[id]._src!==a.url)){audios[id].pause();delete audios[id]}
+  if(a){if(!audios[id]){const au=new Audio(a.url);au.preload="metadata";au._src=a.url;audios[id]=au;
+      au.addEventListener("timeupdate",()=>{const s=$(`[data-s="${id}"]`);if(!s)return;s.querySelector(".time").textContent=fmt(au.currentTime)+" / "+fmt(au.duration);drawWave(s)});
+      au.addEventListener("loadedmetadata",()=>{const s=$(`[data-s="${id}"]`);if(s)s.querySelector(".time").textContent="0:00 / "+fmt(au.duration)});
+      au.addEventListener("ended",()=>{const s=$(`[data-s="${id}"]`);if(s)s.classList.remove("playing")})}
+    else if(!audios[id].paused)el.classList.add("playing");
+    loadPeaks(el,a.url)}
+  requestAnimationFrame(()=>drawWave(el));
+}
+const waveRO=new ResizeObserver(es=>es.forEach(e=>drawWave(e.target.closest(".aslot"))));
+function paint(el){
+  if(el.classList.contains("aslot")){paintAudio(el);const c=el.querySelector("canvas");if(c)waveRO.observe(c);return}
+  const id=el.dataset.s,a=state[id],d=DEF[id];
+  const bar=`<div class="bar"><button type="button" data-act="pick">Replace</button>${a?'<button type="button" data-act="clear">Reset</button>':""}</div>`;
+  let media="";
+  const isReel=!!el.closest("[data-g=reel],[data-g=ui],[data-g=top]")||!!(d&&d.video);
+  if(a)media=a.type&&a.type.startsWith("video")?(isReel?`<video src="${a.url}" controls playsinline preload="metadata"></video>`:`<video src="${a.url}" muted loop autoplay playsinline></video>`):`<img src="${a.url}" alt="">`;
+  else if(d)media=d.video?`<video src="${d.src}" poster="${d.poster||""}" controls playsinline preload="metadata" aria-label="${d.alt}"></video>`:`<img src="${d.src}" alt="${d.alt}">`;
+  el.innerHTML=media+`<div class="empty">${id==="r1"?(editing?"Drop the environment reel here":"Environment reel, coming soon"):id==="v1"?(editing?"Drop the walkthrough here":"Walkthrough, coming soon"):isReel?"Drop a video with sound here":"Coming soon"}</div>`+bar;
+  el.classList.toggle("filled",!!media);
+}
+function applyText(){for(const el of $$("[data-k]")){const v=texts[el.dataset.k];if(typeof v==="string")el.textContent=v}}
+function setEditable(){for(const el of $$("[data-k]")){if(editing)el.setAttribute("contenteditable","plaintext-only");else el.removeAttribute("contenteditable")}}
+document.addEventListener("focusout",e=>{
+  const tg=e.target.closest&&e.target.closest("[data-tag]");
+  if(tg&&editing){const k=tg.dataset.tag,v=tg.innerText.trim();if(texts[k]!==v){texts[k]=v;if(db)db.doc("text/"+k).set({v}).catch(()=>{})}return}
+  const el=e.target.closest&&e.target.closest("[data-k]");if(!el||!editing||!db)return;
+  const k=el.dataset.k,v=el.innerText.trim();if(texts[k]===v)return;texts[k]=v;
+  db.doc("text/"+k).set({v}).then(()=>tip("Text saved")).catch(()=>tip("Text not saved. Check your connection and try again."));
+});
+async function put(id,file){
+  if(!assets||!db){tip("Only editors of this page can change images");return}
+  const el=$(`[data-s="${id}"]`),aud=el.classList.contains("aslot");
+  if(aud?!/^(audio|video)\//.test(file.type):!/^(image|video)\//.test(file.type)){tip(aud?"Use an audio file (MP3, WAV, M4A) or a video with sound (MP4, WebM).":"That file type isn't supported. Use JPG, PNG, WebP, MP4 or WebM.");return}el.classList.add("busy");
+  try{
+    const r=await assets.upload(file);
+    state[id]={id:r.id,url:r.url,type:r.contentType||file.type};
+    await db.doc("slots/"+id).set({asset:r.id,type:state[id].type});
+    paint(el);vacancy();genPaint();tip(aud?"Track saved":"Image saved");
+  }catch(err){tip(aud?"This page couldn't store that audio file. Export it as an MP4 or WebM (audio over a still image) and drop that instead.":((err&&err.message)||"Upload failed. Try again."),7000)}
+  el.classList.remove("busy");
+}
+function clear(id){delete state[id];paint($(`[data-s="${id}"]`));vacancy();genPaint();if(db)db.doc("slots/"+id).delete().catch(()=>{});tip("Slot reset")}
+
+document.addEventListener("dragover",e=>{const s=e.target.closest(".slot");if(!s)return;e.preventDefault();if(editing)s.classList.add("over")});
+document.addEventListener("dragleave",e=>{const s=e.target.closest(".slot");if(s)s.classList.remove("over")});
+document.addEventListener("drop",e=>{
+  const s=e.target.closest(".slot");if(!s)return;e.preventDefault();s.classList.remove("over");
+  if(!editing){tip(assets?"Click Edit page first, then drop the file":"Only editors of this page can change images");return}
+  const f=e.dataTransfer.files[0];if(f)put(s.dataset.s,f);
+});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");
+  if(b&&b.dataset.act==="play"){e.stopPropagation();const s=b.closest(".slot"),au=audios[s.dataset.s];if(!au)return;
+    if(au.paused){Object.values(audios).forEach(o=>o!==au&&o.pause());$$(".aslot.playing").forEach(x=>x.classList.remove("playing"));au.play().then(()=>s.classList.add("playing")).catch(()=>tip("Couldn't play this track"))}else{au.pause();s.classList.remove("playing")}return}
+  const cv=e.target.closest(".aslot canvas");
+  if(cv&&!editing){const s=cv.closest(".slot"),au=audios[s.dataset.s];if(au&&au.duration){const rc=cv.getBoundingClientRect();au.currentTime=au.duration*(e.clientX-rc.left)/rc.width;drawWave(s)}return}
+  if(b){e.stopPropagation();const id=b.closest(".slot").dataset.s;if(b.dataset.act==="clear")clear(id);else{target=id;$("#pick").click()}return}
+  const add=e.target.closest("[data-add]");
+  if(add){const g=add.dataset.add;extra[g]=(extra[g]||0)+1;build();if(db)db.doc("layout/extra").set({...extra}).catch(()=>{});return}
+  const s=e.target.closest(".slot");
+  if(s){
+    if(editing){target=s.dataset.s;$("#pick").click();return}
+    if(s.classList.contains("aslot"))return;
+    const img=s.querySelector("img");if(img){$("#lb img").src=img.src;$("#lb").classList.add("open")}
+  }
+});
+$("#lb").addEventListener("click",()=>$("#lb").classList.remove("open"));
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")$("#lb").classList.remove("open");
+  if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("slot"))e.target.click();
+});
+const links=$$(".top nav a"),secs=$$("section[id]");
+const mark=()=>{let cur="";for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id;links.forEach(a=>a.classList.toggle("here",a.getAttribute("href")==="#"+cur))};
+addEventListener("scroll",mark,{passive:true});mark();
+/* genre pages */
+const GEN={s0:0,s6:0,s5:0};"abcd".split("").forEach(c=>GEN["q0"+c]=0);"abc".split("").forEach(c=>GEN["q1"+c]=1);"abcde".split("").forEach(c=>GEN["q2"+c]=2);"abc".split("").forEach(c=>GEN["q3"+c]=3);let gcur=0,gbusy=false;
+function genFigs(){return $$("[data-g=snd]>figure")}
+function genPaint(){let vis=0;const cnt=[0,0,0,0],num=[0,0,0,0];
+  for(const f of genFigs()){const sl=f.querySelector(".slot"),p=GEN[sl&&sl.dataset.s]??0;f.dataset.p=p;
+    const filled=!!f.querySelector(".slot.filled")||/^q\d/.test(sl.dataset.s);if(filled||editing){const n=f.querySelector(".n");if(n)n.textContent=String(++num[p]).padStart(2,"0")}if(filled&&!/^q\d/.test(sl.dataset.s))cnt[p]++;f.classList.toggle("off",p!==gcur);if(p===gcur&&(filled||editing))vis++}
+  $$(".gtab").forEach(b=>{const p=+b.dataset.p;b.setAttribute("aria-selected",p===gcur);b.querySelector(".gc").textContent=String(cnt[p]).padStart(2,"0")});
+  const e=$(".gempty");if(e)e.classList.toggle("on",!vis)}
+function genGo(n){if(n===gcur||gbusy)return;gbusy=true;
+  const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const out=genFigs().filter(f=>!f.classList.contains("off")&&getComputedStyle(f).display!=="none");
+  out.forEach((f,i)=>{f.style.setProperty("--i",i);f.classList.add("fo")});
+  const wait=rm||!out.length?0:260+out.length*45;
+  setTimeout(()=>{out.forEach(f=>f.classList.remove("fo"));gcur=n;genPaint();
+    const inn=genFigs().filter(f=>!f.classList.contains("off")&&getComputedStyle(f).display!=="none");
+    inn.forEach((f,i)=>{f.style.setProperty("--i",i);f.classList.add("fi");f.addEventListener("animationend",()=>f.classList.remove("fi"),{once:true})});
+    setTimeout(()=>gbusy=false,rm?0:500+inn.length*70)},wait)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".gtab");if(!b)return;if(editing&&e.target.closest("[data-k]"))return;genGo(+b.dataset.p)});
+document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest(".gtab");if(!b||editing)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const n=(+b.dataset.p+(e.key==="ArrowRight"?1:3))%4;genGo(n);$(`.gtab[data-p="${n}"]`).focus()}});
+
+
+build();
+
+}
+</script>
+</body>
+</html>
