@@ -212,6 +212,10 @@ body:not(.edit) .topg:not(:has(.slot.filled)){display:none}
 @media(max-width:860px){.intro h1{font-size:clamp(56px,18.6vw,104px);margin-bottom:0}.intro .facts{margin-top:16px}}
 /* the menu runs the full width of the page instead of bunching up on the left */
 @media(min-width:701px){.top nav{justify-content:space-between;gap:16px;margin-right:clamp(20px,4vw,68px)}}
+/* a pressed track that is still loading: a ring turns around the button */
+.aslot.loading .play::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--ink);animation:ring .8s linear infinite}
+@keyframes ring{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.aslot.loading .play::before{animation-duration:3s}}
 </style>
 </head>
 <body>
@@ -399,6 +403,9 @@ function paintAudio(el){
     if(pre)el._peaks=pre[0];else{el._peaks=null;loadPeaks(el,a.url)}}
   requestAnimationFrame(()=>drawWave(el));
 }
+/* the page shows light copies of the pictures; the full-size file opens on click */
+const WEB=u=>u.replace(/^img\/(.+)\.jpg$/,"img/web/$1.webp");
+for(const ev of ["pointerover","touchstart"])document.addEventListener(ev,e=>{const b=e.target.closest&&e.target.closest('[data-act="play"]');if(!b)return;const au=audios[b.closest(".slot").dataset.s];if(au&&au.preload!=="auto")au.preload="auto"},{passive:true});
 const waveRO=new ResizeObserver(es=>es.forEach(e=>drawWave(e.target.closest(".aslot"))));
 function paint(el){
   if(el.classList.contains("aslot")){paintAudio(el);const c=el.querySelector("canvas");if(c)waveRO.observe(c);return}
@@ -406,7 +413,7 @@ function paint(el){
   let media="";
   const isReel=!!el.closest("[data-g=reel],[data-g=ui],[data-g=top]")||!!(d&&d.video);
   if(a)media=a.type&&a.type.startsWith("video")?(isReel?`<video src="${a.url}" controls playsinline preload="metadata"></video>`:`<video src="${a.url}" muted loop autoplay playsinline></video>`):`<img src="${a.url}" alt="">`;
-  else if(d)media=d.video?`<video src="${d.src}" poster="${d.poster||""}" controls playsinline preload="metadata" aria-label="${d.alt}"></video>`:`<img src="${d.src}" alt="${d.alt}">`;
+  else if(d)media=d.video?`<video src="${d.src}" poster="${WEB(d.poster||"")}" controls playsinline preload="none" aria-label="${d.alt}"></video>`:`<img src="${WEB(d.src)}" data-full="${d.src}" alt="${d.alt}" loading="lazy" decoding="async">`;
   if(LINK[id])media+=`<a class="jl" href="${LINK[id][0]}" target="_blank" rel="noopener" aria-label="${LINK[id][1]}"></a>`;
   el.innerHTML=media;
   el.classList.toggle("filled",!!(a||d));
@@ -416,13 +423,13 @@ function setEditable(){for(const el of $$("[data-k]")){if(editing)el.setAttribut
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");
   if(b&&b.dataset.act==="play"){e.stopPropagation();const s=b.closest(".slot"),au=audios[s.dataset.s];if(!au)return;
-    if(au.paused){Object.values(audios).forEach(o=>o!==au&&o.pause());$$(".aslot.playing").forEach(x=>x.classList.remove("playing"));au.play().then(()=>s.classList.add("playing")).catch(()=>tip("Couldn't play this track"))}else{au.pause();s.classList.remove("playing")}return}
+    if(au.paused){Object.values(audios).forEach(o=>o!==au&&o.pause());$$(".aslot.playing").forEach(x=>x.classList.remove("playing"));$$(".aslot.loading").forEach(x=>x.classList.remove("loading"));s.classList.add("playing","loading");au.play().then(()=>s.classList.remove("loading")).catch(x=>{s.classList.remove("loading");if(au.paused)s.classList.remove("playing");if(x.name!=="AbortError")tip("Couldn't play this track")})}else{au.pause();s.classList.remove("playing","loading")}return}
   const cv=e.target.closest(".aslot canvas");
   if(cv&&!editing){const s=cv.closest(".slot"),au=audios[s.dataset.s];if(au&&au.duration){const rc=cv.getBoundingClientRect();au.currentTime=au.duration*(e.clientX-rc.left)/rc.width;drawWave(s)}return}
   const s=e.target.closest(".slot");
   if(s){
     if(s.classList.contains("aslot")||LINK[s.dataset.s])return;
-    const img=s.querySelector("img");if(img){$("#lb img").src=img.src;$("#lb").classList.add("open")}
+    const img=s.querySelector("img");if(img){$("#lb img").src=img.dataset.full||img.src;$("#lb").classList.add("open")}
   }
 });
 $("#lb").addEventListener("click",()=>$("#lb").classList.remove("open"));
