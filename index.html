@@ -459,7 +459,7 @@ async function feed(id,au){const x=au._ix;if(!x||!au._sb||au._busy||au.paused)re
       else{n=a+1;const h=a?await bytes(x.url,0,x.off[0],c,"high"):null;q=await bytes(x.url,a?x.off[a]:0,x.off[n],c,"high");if(h)await addTo(au,h)}}
     else{n=a+1;const m=more<4?1:more<12?3:8;while(n<N&&n<a+m&&!au._got.has(n))n++;q=piece(await bytes(x.url,x.off[a],x.off[n],c,"high"))}
     await addTo(au,q);for(let i=a;i<n;i++)au._got.add(i);au._err=0;
-  }catch(e){if(au.error||e.message==="piece"){au._busy=false;plainGo(au);return}if(e.name!=="AbortError"){au._err=(au._err||0)+1;await new Promise(r=>setTimeout(r,400*au._err))}}
+  }catch(e){if(au.error||e.message==="piece"){au._busy=false;plainGo(au);return}if(e.name!=="AbortError"){au._err=(au._err||0)+1;if(au._err>2){au._busy=false;plainGo(au);return}await new Promise(r=>setTimeout(r,400*au._err))}}
   finally{au._busy=false;if(au._ctl===c)au._ctl=null}
   if((au._err||0)<6)feed(id,au);if(left(au)>15)warmStep()}
 document.addEventListener("pointerover",e=>{const b=e.pointerType!=="touch"&&e.target.closest&&e.target.closest(".aslot");if(!b)return;const id=b.dataset.s;if(!ready[id]&&warmId!==id&&warmQ.includes(id)){warmQ=[id,...warmQ.filter(x=>x!==id)];warmStep()}},{passive:true});
